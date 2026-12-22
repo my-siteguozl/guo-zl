@@ -1,0 +1,32 @@
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+out/
+.next/
+.cache/
+
+# 环境变量与密钥（切勿提交）
+.env
+.env.*
+!.env.example
+config.env
+*.pem
+*.key
+id_rsa*
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志与临时文件
+*.log
+*.tmp
+logs/
+
+# WorkBuddy 项目数据
+.workbuddy/

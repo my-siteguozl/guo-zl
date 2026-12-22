@@ -1,0 +1,57 @@
+# GitHub Pages 自动部署工作流
+# 触发条件：main 分支收到 push，或在 GitHub 网页手动点击 "Run workflow"
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+# 部署到 GitHub Pages 所需的最小权限（官方要求）
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只允许一个 Pages 部署任务，避免并发冲突
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      # 若项目是 Vue / React 等需要构建的前端框架，取消下面 4 步的注释，
+      # 并把 upload-pages-artifact 的 path 改为 ./dist
+      # - name: 安装 Node.js
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: '22'
+      #     cache: 'npm'
+      # - name: 安装依赖
+      #   run: npm ci
+      # - name: 构建静态文件
+      #   run: npm run build
+
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上传站点产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'          # 静态站点用 '.'；前端框架构建产物改为 './dist'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

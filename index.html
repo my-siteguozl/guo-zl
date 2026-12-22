@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Pages 部署验证页</title>
+  <style>
+    body { font-family: -apple-system, "Microsoft YaHei", sans-serif; margin: 0; padding: 48px 24px;
+           background: #f6f8fa; color: #1f2328; }
+    main { max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid #d0d7de;
+           border-radius: 10px; padding: 32px 36px; }
+    h1 { margin-top: 0; font-size: 24px; }
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+    .ok { color: #1a7f37; font-weight: 600; }
+    li { line-height: 1.9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>GitHub Pages 部署成功</h1>
+    <p class="ok">如果你能在浏览器中看到此页面，说明仓库、Actions 工作流与 Pages 服务均已正常连通。</p>
+    <h2>下一步</h2>
+    <ul>
+      <li>用你自己的网站文件替换本 <code>index.html</code>（或整个目录内容）。</li>
+      <li>修改 <code>config.env</code> 中的 <code>REPO_URL</code> 为真实仓库地址。</li>
+      <li>执行 <code>bash deploy.sh</code>（Windows 也可双击 <code>deploy.bat</code>）推送更新。</li>
+      <li>执行 <code>bash verify.sh</code> 自动验证线上页面是否可访问。</li>
+    </ul>
+  </main>
+</body>
+</html>
